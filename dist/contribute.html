@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000"><meta name="referrer" content="no-referrer">
+<title>Contribute · No Love’s Shot Lab</title>
+<meta name="description" content="Join the Shot Lab roster, share an idea or try a change with AI. Download the v16.0.0 practice source ZIP without an account.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./ideas.css">
+<style>
+.intake #league{grid-column:1/-1}
+body:has(#league:target) .jump a[href="#league"]{background:#2c2c2c;color:var(--active)}
+</style>
+</head>
+<body class="contribute" id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header><nav aria-label="Shot Lab"><a class="brand" href="./" aria-label="No Love’s Shot Lab"><svg viewBox="0 0 44 32" class="nl" aria-hidden="true"><path fill="currentColor" d="M1 30 7 2h6.7l5.6 15.9L22.7 2H30l-6 28h-6.6L11.8 14 8.3 30Zm26 0 6-28h7.3l-4.6 21.2H44L40.4 30Z"/></svg><span>Shot Lab</span></a><a href="./" class="play"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 3a1 1 0 0 1 1.6-.8l14 9a1 1 0 0 1 0 1.6l-14 9a1 1 0 0 1-1.6-.8Z"/></svg>Play</a><a href="./ideas.html">Ideas</a><a href="./contribute.html" aria-current="page">Contribute</a></nav></header>
+<div class="layout">
+<aside class="rail" aria-label="Contribution shortcuts"><div class="rail-title"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3.5 4v16M8 4v16m4-14 8 13"/></svg>Ways to help</div>
+<nav class="jump" aria-label="Ways to contribute"><a href="#player"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 3 3.5 5.5 1.5 11 6 12.8l.6-1.4V21h10.8v-9.6l.6 1.4 4.5-1.8-2-5.5L15 3a3 3 0 0 1-6 0Z"/><path d="m9.5 13 1.5-2.5m1 2.5 1.5-2.5"/></svg>Join the roster</a>
+<a href="#idea"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 17c0-3-3.5-3.7-3.5-8a6.5 6.5 0 0 1 13 0c0 4.3-3.5 5-3.5 8H9Zm1 3.5h4M12 16v-5m-2-1 2 1 2-1"/></svg>Share an idea</a>
+<a href="#build"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m7 6-5.5 6L7 18m10-12 5.5 6-5.5 6M14 3l-4 18"/></svg>Build with AI</a>
+<a href="#patch"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5V3Zm9 0v5h5m-7 3v6m-3-3h6"/></svg>Send a patch</a>
+<a href="#league"><svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2.5 20 6v5c0 5-3 8-8 10.5C7 19 4 16 4 11V6Z"/><path d="m8.5 11.5 2.5 2.5 4.5-5"/></svg>League permissions</a>
+<a href="#starter"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.1"/></svg>Source details</a></nav>
+<div class="side-note"><h2>What’s next?</h2><p>See what other players want and vote for the ideas you’d try first.</p><a class="quiet" href="./ideas.html">See ideas <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<div class="side-note"><h2>Share this page</h2><a class="inline shared" href="https://shotlab.tommynolove.com/contribute">shotlab.tommynolove.com/contribute</a></div></aside>
+<main>
+<div class="hero" id="main" tabindex="-1"><div class="cover"><svg class="art" viewBox="0 0 516 394" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="maple" x2=".42" y2="1">
+      <stop stop-color="#f9efc9"/><stop offset=".52" stop-color="#ffdf9d"/><stop offset="1" stop-color="#e7b676"/>
+    </linearGradient>
+    <linearGradient id="edge"><stop stop-color="#985a39"/><stop offset=".45" stop-color="#ba7445"/><stop offset="1" stop-color="#dc9456"/></linearGradient>
+    <linearGradient id="tangerine" x2=".55" y2="1"><stop stop-color="#ffbc68"/><stop offset=".6" stop-color="#ff784d"/><stop offset="1" stop-color="#e65330"/></linearGradient>
+    <linearGradient id="acid" x2=".7" y2="1"><stop stop-color="#d7ffd3"/><stop offset=".55" stop-color="#86f3a9"/><stop offset="1" stop-color="#37b976"/></linearGradient>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1"/></radialGradient>
+    <pattern id="mesh" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#91bfc0"/></pattern>
+    <mask id="dots"><ellipse cx="265" cy="195" rx="255" ry="194" fill="url(#fade)"/></mask>
+    <clipPath id="deck"><path d="M277 52Q281 49 288 51L473 104Q478 106 474 111L246 345Q242 349 235 346L21 251Q14 248 20 243Z"/></clipPath>
+    <g id="bag">
+      <path d="M0 11Q0 0 13 0Q37 4 57 0Q74-2 72 11Q70 23 74 36Q78 50 62 49Q38 45 14 49Q-1 51 1 37Q4 25 0 11Z" stroke="#091e24" stroke-width="1.2" stroke-opacity=".3"/>
+      <path d="M4 10Q4 4 13 4Q38 8 58 4Q70 3 68 12Q66 24 70 37Q72 46 61 45Q38 41 13 45Q4 46 5 37Q8 25 4 10Z" stroke="#412f27" stroke-opacity=".54" stroke-width="1.45" stroke-dasharray="2.5 2.5" fill="none"/>
+      <path d="M11 36Q17 28 11 12Q17 10 24 12M50 38Q60 36 63 40M55 11L62 9L60 15" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".32"/>
+      <path d="M17 42L24 37L21 41M66 34L62 28L66 30M14 8L26 10L19 12" fill="#38291e" opacity=".18"/>
+    </g>
+  </defs>
+  <path fill="url(#mesh)" mask="url(#dots)" d="M0 0H516V394H0Z" opacity=".75"/>
+  <g fill="none" stroke="#8db8b6" opacity=".32">
+    <ellipse cx="274" cy="219" rx="232" ry="117" transform="rotate(-19 274 219)"/>
+    <ellipse cx="274" cy="219" rx="249" ry="136" transform="rotate(-19 274 219)" stroke-dasharray="3 7"/>
+  </g>
+  <path d="M29 278L234 377L486 183L301 110Z" fill="#021418" opacity=".58"/>
+  <path d="M455 126L473 109L466 187L451 201L439 197L442 141Z" fill="#87573b"/>
+  <path d="M452 146L473 118L466 187L451 201Z" fill="#c78651"/>
+  <path d="M20 243L244 337L474 106L474 121Q474 125 471 128L246 364Q240 370 232 366L21 269Q17 267 17 262V248Z" fill="#e5a468"/>
+  <path d="M241 346L475 107V122Q475 126 471 129L245 365L240 367Z" fill="url(#edge)"/>
+  <path d="M24 261L231 354M29 268L232 361M265 335L460 134" fill="none" stroke="#a36943" stroke-width="1.8" opacity=".74"/>
+  <g clip-path="url(#deck)">
+    <path d="M5 243L274 43L492 104L245 358Z" fill="url(#maple)"/>
+    <g stroke="#b78b57" fill="none" opacity=".4">
+      <path d="M48 274L314 44M87 299L351 53M131 316L400 70M179 340L437 83M213 352L465 93" stroke-width="1.1"/>
+      <path d="M210 318Q269 267 303 224T431 89M210 325Q262 281 306 226T440 89M147 296Q185 274 215 234T288 165M89 269Q148 213 171 200T276 90M72 266L154 191Q172 174 205 153T324 43M151 287Q172 264 192 248T269 169M208 347Q281 279 298 255T400 147M196 342Q246 301 265 277T310 233M35 255Q115 198 131 178T259 76" stroke-width=".85"/>
+    </g>
+    <path d="M-8 254L276 32L503 101L244 369Z" fill="none" stroke="#173d41" stroke-width="49"/>
+    <path d="M40 245L286 59L457 111L240 332Z" fill="none" stroke="#b67745" stroke-width="1.8"/>
+    <path d="M20 222L236 315L270 308L235 344L10 249Z" fill="#16383b"/>
+    <path d="M19 231L239 327L234 333L15 237Z" fill="#f78850"/>
+    <path d="M84 267L246 214L230 310L211 302L218 244L111 278Z" fill="#14393d"/>
+    <path d="M121 280L210 252L203 299L189 293L193 274L141 289Z" fill="#f47744"/>
+    <g transform="rotate(-10 327 128)">
+      <ellipse cx="327" cy="128" rx="53" ry="32.5" stroke="#13343c" stroke-width="2" fill="none"/>
+      <ellipse cx="327" cy="128" rx="45" ry="27" stroke="#13343c" stroke-width="7" fill="none"/>
+      <ellipse cx="327" cy="128" rx="32" ry="19.5" fill="#9e6438"/>
+      <path d="M296 133C303 112 352 110 358 132C354 152 301 154 296 133Z" fill="#071b20"/>
+    </g>
+  </g>
+  <path d="M277 52Q281 49 288 51L473 104Q478 106 474 111L246 345Q242 349 235 346L21 251Q14 248 20 243Z" stroke="#ffe7ab" stroke-width="2.1" fill="none"/>
+  <g transform="translate(295 166) rotate(11) skewX(-18) scale(.87 .82)">
+    <use href="#bag" x="10" y="12" fill="#172729" opacity=".28"/>
+    <use href="#bag" x="2" y="6" fill="#9b3e27"/>
+    <use href="#bag" fill="url(#tangerine)"/>
+  </g>
+  <path d="M14 148Q72 -20 197 57Q235 81 232 127" stroke="#cffdd4" opacity=".95" stroke-width="3.5" fill="none" stroke-dasharray="7 10" stroke-linecap="round"/>
+  <g fill="none" stroke="#fff0ab" stroke-width="3.5" stroke-linecap="round">
+    <path d="M210 89L211 116M196 105L198 122M246 95L244 116" opacity=".8"/>
+    <path d="M379 46L390 25M393 57L416 49M358 39L356 24"/>
+  </g>
+  <ellipse cx="212" cy="206" rx="55" ry="19" transform="rotate(-11 212 206)" fill="#112122" opacity=".33"/>
+  <g transform="translate(165 143) rotate(-18) scale(1.23 1.1)">
+    <use href="#bag" y="8" fill="#648c3f"/>
+    <use href="#bag" fill="url(#acid)"/>
+    <path d="M28 28L40 16L48 16L36 28ZM37 32L49 20L56 20L44 32ZM19 25L31 13H38L26 25Z" fill="#113639"/>
+  </g>
+</svg></div><div class="intro"><p class="eyebrow">Local preview</p><h1>Contribute</h1><p class="tagline">Explore the contribution guide. Forms open on the official site.</p></div></div>
+<div class="community"><nav class="options" aria-label="Choose a way to help"><a href="#player"><div class="tile shirt"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 3 3.5 5.5 1.5 11 6 12.8l.6-1.4V21h10.8v-9.6l.6 1.4 4.5-1.8-2-5.5L15 3a3 3 0 0 1-6 0Z"/><path d="m9.5 13 1.5-2.5m1 2.5 1.5-2.5"/></svg></div><div><strong>Join the roster</strong><small>18+ · Any skill level</small></div><svg class="icon go" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<a href="#idea"><div class="tile bulb"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 17c0-3-3.5-3.7-3.5-8a6.5 6.5 0 0 1 13 0c0 4.3-3.5 5-3.5 8H9Zm1 3.5h4M12 16v-5m-2-1 2 1 2-1"/></svg></div><div><strong>I have an idea</strong><small>Vote or share feedback</small></div><svg class="icon go" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<a href="#build"><div class="tile code"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m7 6-5.5 6L7 18m10-12 5.5 6-5.5 6M14 3l-4 18"/></svg></div><div><strong>Build with AI</strong><small>Get the starter and prompt</small></div><svg class="icon go" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></nav>
+<section id="build" aria-labelledby="build-heading">
+<p class="eyebrow">Community Starter · v16.0.0</p>
+<h2 id="build-heading">Try one change</h2>
+<p>Paste the prompt into your AI coding tool or get the ZIP yourself. The official contribution baseline below is v16. This local v33 snapshot includes more game modes. Keep the two baselines separate.</p>
+<div class="action">
+        <button id="copy" class="copy" type="button" hidden>
+          <svg class="icon copy-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12.5" height="13" rx="2"/><path d="M15 5V4.5A1.5 1.5 0 0 0 13.5 3H5a2 2 0 0 0-2 2v9A1.5 1.5 0 0 0 4.5 15.5H5"/></svg>
+          <svg class="icon done-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6"/></svg>
+          <span id="copy-label">Copy Prompt</span>
+        </button>
+        <a id="zip" class="copy download" aria-describedby="download-note" href="https://github.com/tesliker/shot-lab/archive/ad4a8051da8703fe99f44440132da2dbea787ddf.zip" rel="noreferrer"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download source ZIP</a>
+        <p id="status" role="status" class="status" aria-atomic="true"></p>
+      </div>
+      <p class="download-note" id="download-note"><span>9.8 MiB · No account needed</span><a href="#starter">Version &amp; checksums</a></p>
+<noscript><p>Open the prompt below and copy the text into your AI tool.</p></noscript>
+      <details class="manual" id="manual">
+        <summary><span>Read or select the prompt</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="panel">
+          <div class="manual-top">
+            <p id="instructions" role="status" aria-atomic="true">Select the text and use ⌘C or Ctrl+C. On a phone, press and hold the text to copy it.</p>
+            <button class="select" id="select" type="button" hidden>Select entire prompt</button>
+          </div>
+          <pre id="prompt" tabindex="0" aria-label="Shot Lab AI prompt" aria-describedby="instructions">Help me make one change to Shot Lab, a browser cornhole game. If I have not described it, ask what I tried, what happened and what I expected. Wait for my answer before editing.
+
+Use this exact public baseline for the entire task. The live game at https://shotlab.tommynolove.com/ includes bot matches and Quest practice. The starter has one generic athlete, different timing and physics, and no bot matches or Quest mode. If my idea needs code missing from the starter, explain the gap and help me write a short playtest report instead. Stop before editing. Never copy the live site, invent a patch for unavailable files or switch to another version.
+
+Community Starter v16.0.0
+Tag  shotlab-v16.0.0
+Original commit SHA  ad4a8051da8703fe99f44440132da2dbea787ddf
+Account-free ZIP  https://github.com/tesliker/shot-lab/archive/ad4a8051da8703fe99f44440132da2dbea787ddf.zip
+ZIP SHA-256  eccc2baa13d9375247e293c2a7d3a7fa7ce26552911354b89bdf82bb8e9b1eef
+ZIP verified  2026-12-18 UTC
+Source  https://github.com/tesliker/shot-lab/tree/ad4a8051da8703fe99f44440132da2dbea787ddf
+Setup  https://github.com/tesliker/shot-lab/blob/ad4a8051da8703fe99f44440132da2dbea787ddf/README.md
+Contributing  https://github.com/tesliker/shot-lab/blob/ad4a8051da8703fe99f44440132da2dbea787ddf/CONTRIBUTING.md
+Asset notices  https://github.com/tesliker/shot-lab/blob/ad4a8051da8703fe99f44440132da2dbea787ddf/ASSETS.md
+
+1. Get this ZIP directly or ask me to attach it. Use a clean, isolated folder without accounts, credentials or production access. Check SHA-256 before extracting. The ZIP comment contains the original commit SHA and VERSION contains SHOT_LAB_STARTER_RELEASE=shotlab-v16.0.0. If the archive hash has changed, verify a clean checkout of the exact commit with git rev-parse HEAD instead. Never use a moving branch. If you cannot verify the baseline, stop and tell me.
+
+Keep one pristine copy and edit a second one. In a fresh ZIP extraction, before editing, create a local comparison tree with git init -q, git add -f -- . and git write-tree from the extracted project root. Save that tree ID for the three git diff commands below. For a verified Git checkout use the original commit SHA. Never report a local tree ID as the original commit.
+
+2. Read the three guides. This pinned version and the form instructions here take priority over older submission directions in the guides. Edit only what my idea needs. dist/ needs no build step. Preserve all license and asset notices. Add no third-party assets, names or likenesses, sponsor marks, personal data, secrets, tracking, remote calls or dependencies. Never use private or work files, change hosting settings, contact anyone or run code from an untrusted submission.
+
+3. Show me a local preview. From the project root run
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+Open http://127.0.0.1:8000 in a WebGL 2 browser. Check the original behavior and the change, throw four bags in Open Practice, rerack and replay. In another terminal run
+node tests/timing.mjs
+node tests/practice-roll.mjs
+node tests/cut-friction.test.mjs
+node tests/player-release.mjs
+Report actual results, failures and anything you could not verify. Stop the preview server when finished.
+
+4. Prepare a plain-text Git diff I can paste into the patch form. Use only text changes. Check git status --short and inspect every path. For each intended new text file, run git add -N -- followed by its relative path. Exclude secrets, unrelated files, binaries, generated output, symlinks and the export itself. Run these from the project root. For ZIP work only, substitute the saved local tree ID for the commit in each of these three commands.
+git diff --check ad4a8051da8703fe99f44440132da2dbea787ddf --
+git diff --numstat --no-renames ad4a8051da8703fe99f44440132da2dbea787ddf --
+Stop if a change shows a dash instead of line counts, or if a check fails. Use a fresh output path outside the worktree and export
+git diff --binary --full-index --no-color --no-ext-diff --no-textconv --no-renames --src-prefix=a/ --dst-prefix=b/ ad4a8051da8703fe99f44440132da2dbea787ddf -- &gt; ../changes.patch.txt
+
+The export must be nonempty and start with diff --git. Reject binary data, GIT binary patch blocks, file-mode-only changes and unrelated paths. In a second untouched copy of the same commit, run git apply --check with the full path to the export. Compare git apply --numstat on that same file with the original git diff --numstat output. Every path and its added and deleted line counts must match, even if the apply check passes. Never apply a patch automatically.
+
+If you cannot produce or check a complete diff, give me a draft and explain the gap. Do not submit or recommend submitting an unverified patch.
+
+5. Give me the complete contents of changes.patch.txt as a single copyable plain-text diff, with its original line breaks, spaces and final newline. Only patch text belongs in that block. No Markdown fences, explanations, ellipses or line numbers. The form accepts pasted text only. Remind me to check the last line break after pasting. Keep the verified original for comparison. If it is too long, narrow the change and regenerate a complete diff. Never truncate it or suggest uploading files.
+
+Give me a separate note for the form. Start it with this original baseline line, then report the actual retrieval date, the single change and why, every changed path and its line counts, steps to reproduce, tests run and results, limitations, and any dependency, network or data-handling changes.
+
+Community Starter v16.0.0 | shotlab-v16.0.0 | ad4a8051da8703fe99f44440132da2dbea787ddf
+
+I will review the diff and terms, enter my own contact details, paste the complete changes.patch.txt text and the separate note into Send a patch at https://shotlab.tommynolove.com/contribute#patch and submit it myself. The separate player opt-in form is at https://shotlab.tommynolove.com/contribute#player. Adult players (18+) of any skill level are welcome. No league membership is required. We add players who ask to join or give us a direct yes. If you’re in the game and want your player removed, message the game creator and we’ll take them out. Each request is reviewed. A roster spot isn’t guaranteed. Google sign-in is required. A photo is optional. Keep contact details out of the patch and note. Never submit, message, upload, push, publish, deploy, auto-apply or merge. Each change requires human review.</pre>
+        </div>
+      </details>
+<details id="how-heading"><summary>How to test your idea <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+<ol class="steps"><li><strong>Keep the original.</strong> Check <code>VERSION</code> for <code>shotlab-v16.0.0</code>. Edit a separate copy.</li>
+<li><strong>Describe one change.</strong> Try “My slick bag stops too early. Let it slide a little farther on a clear board.”</li>
+<li><strong>Try the preview.</strong> Throw four bags, rerack and replay. Review the changes and test results before you <a href="#patch">send a patch</a>.</li></ol></details>
+</section>
+<section class="intake" id="forms" aria-label="Contribution forms">
+<article id="player" aria-labelledby="player-heading">
+      <span class="stamp">Players 18+</span>
+      <h2 id="player-heading">Apply to join the roster</h2>
+      <p>Adult players (18+) of any skill level are welcome. No league membership is required. You need only the basics to apply. No AI required.</p>
+      <p>We add players who ask to join or give us a direct yes. If you’re in the game and want your player removed, message the game creator and we’ll take them out.</p>
+      <p>We review every request. A roster spot isn’t guaranteed.</p>
+      <p class="form-detail">Google sign-in is required. A photo is optional. You can choose a generic avatar.</p>
+      <a id="player-form" class="form-link" rel="noopener noreferrer" referrerpolicy="no-referrer" href="https://shotlab.tommynolove.com/contribute#player">Player form on the official site</a>
+    </article>
+<article id="idea" aria-labelledby="idea-heading"><span class="stamp">No code needed</span><h2 id="idea-heading">I have an idea</h2>
+<p><a href="./ideas.html">Check the idea board</a> and give your favorites a thumbs up. If yours is missing, write a short note for the game creator.</p>
+<label for="report">What happened? What should happen instead? How would you know it worked?</label>
+<textarea id="report" rows="4" autocomplete="off" spellcheck="false" maxlength="1500" placeholder="On my phone, I aimed at the hole and expected an airmail. I’d like to see the shot name before I throw."></textarea>
+<p class="form-detail">This draft stays on this page. Copy it and send it to the game creator yourself. Leave out private details.</p>
+<button type="button" class="quiet" id="copy-note" hidden>Copy feedback</button><p id="note-status" role="status" class="status"></p></article>
+<article id="patch" aria-labelledby="patch-heading">
+      <span class="stamp">Text only</span>
+      <h2 id="patch-heading">Send a patch</h2>
+      <p>Send one change at a time. Paste the complete text of <code>changes.patch.txt</code> starting with <code>diff --git</code>. In the notes, include the original <a href="#starter">tag and full commit SHA</a>, download date, changed files, tests and limitations. Keep the final line break when pasting. Every patch gets human review.</p>
+      <p class="form-detail">No file uploads. The form opens without signing in.</p>
+      <a id="patch-form" class="form-link" rel="noopener noreferrer" referrerpolicy="no-referrer" href="https://shotlab.tommynolove.com/contribute#patch">Patch form on the official site</a>
+    </article>
+<article id="league" aria-labelledby="league-heading">
+      <span class="stamp">No sign-in needed</span>
+      <h2 id="league-heading">League permissions</h2>
+      <p>For authorized league representatives.</p>
+      <p class="form-detail">Share official links and tell us where Shot Lab may use each asset. The game creator reviews every request before use.</p>
+      <a id="league-form" class="form-link" rel="noopener noreferrer" referrerpolicy="no-referrer" href="https://shotlab.tommynolove.com/contribute#league">League form on the official site</a>
+    </article>
+</section>
+<section class="wrap starter" id="starter" aria-labelledby="starter-heading">
+    <div>
+      <h2 id="starter-heading">Community Starter v16.0.0</h2>
+      <p class="source-copy">This public practice copy uses a generic athlete and retains the creator’s credits and player label. The live game has a selectable roster, bot matches and Quest practice. Its timing and physics also differ. Use this starter as the baseline for every patch.</p>
+    </div>
+    <div class="links">
+      <a id="source" class="file-link" href="https://github.com/tesliker/shot-lab/tree/ad4a8051da8703fe99f44440132da2dbea787ddf" rel="noreferrer">Browse source<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+    </div>
+    <p class="spec"><a href="https://github.com/tesliker/shot-lab/releases/tag/shotlab-v16.0.0" rel="noreferrer">shotlab-v16.0.0</a><a href="https://github.com/tesliker/shot-lab/blob/ad4a8051da8703fe99f44440132da2dbea787ddf/README.md" rel="noreferrer">Setup</a><a href="https://github.com/tesliker/shot-lab/blob/ad4a8051da8703fe99f44440132da2dbea787ddf/CONTRIBUTING.md" rel="noreferrer">Contributing</a><a href="https://github.com/tesliker/shot-lab/blob/ad4a8051da8703fe99f44440132da2dbea787ddf/ASSETS.md" rel="noreferrer">Asset notices</a></p>
+    <dl class="fingerprint">
+      <dt>Original commit SHA</dt><dd><code>ad4a8051da8703fe99f44440132da2dbea787ddf</code></dd>
+      <dt>ZIP SHA-256</dt><dd><code>eccc2baa13d9375247e293c2a7d3a7fa7ce26552911354b89bdf82bb8e9b1eef</code></dd>
+      <dt>ZIP verified</dt><dd><time datetime="2026-12-18">December 18, 2026</time> UTC</dd>
+    </dl>
+  </section>
+</div>
+</main>
+</div>
+<footer><a href="#top">Back to top</a><span>Independent fan game · No league affiliation</span></footer>
+<script>
+(() => {
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const prompt = byId("prompt");
+  const panel = byId("manual");
+  const copy = byId("copy");
+  const select = byId("select");
+  const status = byId("status");
+  const label = byId("copy-label");
+  const report=byId("report");
+  const note=byId("copy-note");
+  const noteStatus=byId("note-status");
+  note.hidden=false;
+  report.oninput=()=>{noteStatus.textContent=""};
+  note.onclick=async()=>{
+    if(!report.value.trim()){report.focus();noteStatus.textContent="Add a note first.";return}
+    try{
+      await navigator.clipboard.writeText(report.value);
+      noteStatus.textContent="Copied. Send your note to the game creator when ready.";
+    }catch{
+      report.focus();report.select();
+      noteStatus.textContent="Text selected. Use Copy on your device.";
+    }
+  };
+  let resetting;
+  let busy = false;
+
+  function resetCopy() {
+    delete copy.dataset.done;
+    label.textContent = "Copy Prompt";
+    status.textContent = "";
+  }
+  function showManual(blocked) {
+    clearTimeout(resetting);
+    resetCopy();
+    panel.open = true;
+    const instructions = byId("instructions");
+    instructions.textContent = (blocked ? "Automatic copy is unavailable. " : "") +
+      "Use ⌘C or Ctrl+C to copy. On a phone, press and hold the text, then choose Copy.";
+    prompt.focus({preventScroll: true});
+    try {
+      const range = document.createRange();
+      range.selectNodeContents(prompt);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    } catch (_) { /* The readable prompt remains available for touch selection. */ }
+    instructions.scrollIntoView({block: "start"});
+  }
+  copy.addEventListener("click", async () => {
+    if (busy) return;
+    busy = true;
+    clearTimeout(resetting);
+    resetCopy();
+    try {
+      await navigator.clipboard.writeText(prompt.textContent);
+    } catch (_) {
+      busy = false;
+      showManual(true);
+      return;
+    }
+    busy = false;
+    label.textContent = "Prompt copied";
+    copy.dataset.done = "";
+    status.textContent = "Paste it into your AI tool and describe one change.";
+    resetting = setTimeout(resetCopy, 8500);
+  });
+  select.addEventListener("click", () => showManual(false));
+  copy.hidden = false;
+  select.hidden = false;
+})();
+</script>
+</body>
+</html>

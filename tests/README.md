@@ -1,14 +1,8 @@
-# Shot Lab checks
+# Verify a local copy
 
-Run `node tests/practice-roll.mjs` and `node tests/player-release.mjs` from the checkout.
+From the root folder run `node --test tests/*.mjs` on Node 24 or newer. The checks cover contacts and bag sides, the generic rig, both hands, visible timing windows, replay, synthetic controller motion, all 110 ordered matchups and repeated throw protection. The loader tests use the actual skinned model and a browser image stub. View textures in the browser.
 
-The roll test places a real blocker via a first Open Practice throw, not a drill fixture.
-It checks a second shot crosses and stays in play, compares both bag faces, rejects misses,
-and rechecks the five original drills. The broad test envelopes are repeatable, not calibrated ACL
-success probabilities. The release test loads the game rig and uses its real left-hand
-release coordinates in the same two-throw scenario.
-
-Run `node tests/timing.mjs` for Sliker’s release windows and power control.
-For a browser check, compare Open practice and Push three. Lift in green, then tap in green as the swing comes forward.
-Check separate timing and power feedback. Omit the second tap for a late drop.
-Replay must keep the same score. Rerack during the swing should restore all four bags.
+1. Open the court, choose two different players and check that both stand at the board. Switch the seats and start a match. Play four throws each. Check cancellation scoring, turn order and the next round.
+2. In practice try a quick press, a second press to set distance and a third at release. Also try holding and lifting for distance. Check that a replay leaves the score unchanged and a new rack restores four bags.
+3. In Quest practice choose **Test throw**. The simulated input gives a repeatable result. Actual headset tracking needs a headset and controllers.
+4. In Ideas filter by status and open the featured replay proposal. Check Contribute and its prompt. Public forms and voting belong to the live site. Leave them untouched while testing.

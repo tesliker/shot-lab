@@ -42,17 +42,26 @@ function turnOnDeck(q,angle){
 export function setup(key,o,hand=defaultHand,carry=null){
  const face=faceTraits(o);
  const b=carry||presets[key].block.map(([x,z,team],i)=>({id:"seed-"+i,slick:team===1, surfaceFriction:7.15,bank:0,x,y:deck(z)+.079+(key==="bar"&&i===1?.14:0),z,vx:0,vy:0,vz:0,rot:0,spin:0,yaw:i?-.12:.16,stage:key==="bar"&&i===1?"stack":"slide",team,status:"board",hits:0,...(key==="bar"&&i===1?{baseId:"seed-0",stackDX:.015,stackDZ:.01}:null)}));
- return [{id:o.uid||"current",...face,bank:face.cut*.002,x:hand.x,y:hand.y,z:hand.z,vx:0,vy:0,vz:0,rot:0,spin:0,yaw:0,stage:"air",team:0,status:"ready",hits:0},...b.map(q=>({...q,vx:0,vy:0,vz:0,hits:0,edgeTime:0}))];
+ return [{id:o.uid||"current",...face,bank:face.cut*.002,x:hand.x,y:hand.y,z:hand.z,vx:0,vy:0,vz:0,rot:0,spin:0,yaw:0,stage:"air",team:o.team===1?1:0,status:"ready",hits:0},...b.map(q=>({...q,vx:0,vy:0,vz:0,hits:0,edgeTime:0}))];
 }
 export function launchVelocity(o,a){
  const range=targetZ(o),d=range-a.z,deg=o.arc*DEG,dh=a.y-(board(o.aim,range)?deck(range)+.079:0);
+ // The meter sets pace at the player's reference pose. Preserve that pace
+ // when the moving hand detaches a few frames either side of the beat.
+ // Snap the change in flight time to whole solver steps so the fraction
+ // of a step at impact is stable. No collision or result is preselected.
+ if(o.referenceHand){
+  const ref=o.referenceHand,nominal=launchVelocity({...o,referenceHand:null},ref);
+  const t=nominal.time+STEP*Math.round((ref.z-a.z)/nominal.vz/STEP);
+  return {vx:(o.aim-a.x)/t,vz:d/t,vy:.5*G*t-dh/t,time:t};
+ }
  const vz=d*Math.sqrt(.5*G/(d*Math.tan(deg)+dh)), t=d/vz;
  return {vx:(o.aim-a.x)/t,vz,vy:vz*Math.tan(deg),time:t}
 }
 export function run(key,o,hand=defaultHand,carry=null,record=true){
- const s=setup(key,o,hand,carry),a=s[0],vel=launchVelocity(o,a);
+ const s=setup(key,o,hand,carry),a=s[0],vel=o.motion||launchVelocity(o,a);
  const byId=new Map(s.map(q=>[q.id,q]));
- Object.assign(a,vel,{rot:-o.tilt*DEG,yaw:.14,spin:11.5,status:'flying',rollBias:clamp((o.tilt-17)/31,0,1),rolledContact:false});
+ Object.assign(a,vel,{rot:-o.tilt*DEG,yaw:vel.yaw??.14,spin:vel.spin??11.5,status:'flying',rollBias:clamp((o.tilt-17)/31,0,1),rolledContact:false});
  const frames=[],events=[];let hitCount=0,land=null,idle=0;
  // Both fabrics use the same 0–9 speed curve on straight shots. The Slick/Stick choice
  // independently controls edge bite. At speeds 3 and 8, the old coefficients are exact.
@@ -62,7 +71,10 @@ export function run(key,o,hand=defaultHand,carry=null,record=true){
  const sideBase=a.speed===FAST_SPEED?.205:a.speed===SLOW_SPEED?.146:.146+.059*speedBlend;
  // Cut is an edge reaction; a slicker surface sheds lateral grip without reversing roll behavior.
  const edgeGrip=(a.slick?.095:1)*clamp(.80+.042*(9-a.speed),.80,1.16);
- const edgeAngle=-a.cut*.00078*edgeGrip;
+ // A spinning cover resists wobble, with a small signed edge kick on a tipped bag.
+ // Keep measured VR flight separate from the mouse game's calibrated spin.
+ const spinBias=o.motion?clamp(a.spin/25,-1,1)*Math.abs(a.bank)*.082:0;
+ const edgeAngle=(-a.cut*.00078+spinBias)*edgeGrip;
  for(let step=0;step<1440;step++){
   const t=step*STEP;
   if(record&&step%2===0)frames.push(s.map(q=>({...q})));

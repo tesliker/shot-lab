@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101217"><meta name="description" content="Practice block rolls, pushes and bar soaps in this dual-camera cornhole game."><title>No Love’s Shot Lab</title><link rel="stylesheet" href="style.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101217"><meta name="description" content="Play a cornhole match against a bot or practice rolls and pushes with two live cameras."><title>No Love’s Shot Lab</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="versus.css"></head>
 <body>
 <main>
 <header><div class="wordmark"><svg viewBox="0 0 132 74" width="50" height="30" role="img" aria-label="NL"><path fill="currentColor" d="M0 74L21 0H44L60 41L72 0H92L71 74H48L32 34L21 74Z M78 74L99 0H119L103 54H132L126 74Z"/></svg><h1>NO LOVE <span>SHOT LAB</span></h1></div>
 <div class="session" id="session">Open practice</div>
-<div class="tools"><button type="button" id="outfit" aria-haspopup="dialog">Outfit</button><button type="button" id="setups">Setups</button><button type="button" id="audio" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8H7L13 3V21L7 16H3Z"/><path class="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path class="silence" d="M16 9L22 15M16 15L22 9"/></svg></button><button id="help" aria-label="How to play" aria-controls="coach" aria-pressed="false">?</button></div></header>
+<div class="tools"><button type="button" id="match" aria-haspopup="dialog" aria-controls="matchDialog" disabled>Players</button><a href="./quest.html" id="vrLink" aria-label="Quest VR practice" title="Quest VR practice" target="_blank" rel="noopener"><svg viewBox="0 0 26 18" width="23" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 2H22Q24 2 24 5V13Q24 16 21 16H17L14 12H12L9 16H5Q2 16 2 13V5Q2 2 4 2Z"/><circle cx="8" cy="8" r="1.5"/><circle cx="18" cy="8" r="1.5"/></svg>VR</a><button type="button" id="outfit" aria-haspopup="dialog">Outfit</button><button type="button" id="setups">Setups</button><button type="button" id="audio" aria-label="Mute sound" aria-pressed="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8H7L13 3V21L7 16H3Z"/><path class="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path class="silence" d="M16 9L22 15M16 15L22 9"/></svg></button><button id="help" aria-label="How to play" aria-controls="coach" aria-pressed="false">?</button></div></header>
 <section id="stage" aria-label="Live court">
 <canvas id="court" aria-label="Simultaneous player and landing board cameras"></canvas>
+<canvas id="releaseHUD" aria-hidden="true" hidden></canvas>
 <div id="split"></div>
 <div class="cam name"><b id="live">LIVE</b> <span>COURT 01</span></div>
 <div class="courtZoom" aria-label="Player camera zoom" role="group">
@@ -14,59 +15,103 @@
 </div>
 <div class="cam board">BOARD CAM</div>
 <div class="hud"><div class="hudTop"><strong>NO LOVE</strong><span id="drill">PRACTICE RACK</span></div><div class="score"><span class="playerColor"></span><b id="scoreLabel">BAGS LEFT</b><span class="pips" id="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="hits" id="scoreMetric">PTS</span><b id="count">0</b></div></div>
-<div class="feedback" id="result" aria-live="polite"></div><div id="shotRead" class="shotRead" aria-live="off" hidden></div>
+<div id="matchScore" role="status" aria-live="polite" aria-atomic="true" hidden>
+ <div class="scoreTop"><b id="roundName"></b><span>Round</span><span>Game</span></div>
+ <div class="competitor" data-seat="0"><strong></strong><div class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b></b><em></em></div>
+ <div class="competitor" data-seat="1"><strong></strong><div class="pips" aria-hidden="true"><i></i><i></i><i></i><i></i></div><b></b><em></em></div>
+</div>
+<div class="feedback" id="result" aria-live="polite"></div>
 <div class="aimtip" id="aimtip">Drag the target to aim</div>
 <aside id="coach" aria-label="Court tutorial" hidden>
- <div class="coachTop"><b id="coachStep">COURT GUIDE · 1/5</b><button id="coachClose" aria-label="Dismiss tutorial">×</button></div>
+ <div class="coachTop"><b id="coachStep">COURT GUIDE · 1/6</b><button id="coachClose" aria-label="Dismiss tutorial">×</button></div>
  <strong id="coachTitle">Pick a landing spot</strong><p id="coachText" aria-live="polite">Drag the blue target on Board Cam.</p>
  <button id="coachNext">Next <span aria-hidden="true">›</span></button>
+ <a class="helpBuild" href="./contribute.html" target="_blank" rel="noopener noreferrer">Help build Shot Lab</a>
 </aside>
 <div class="shapeToast" id="shapeToast" aria-hidden="true" hidden></div>
 <div id="meter" hidden><b>Lift in green</b><div><i id="needle"></i></div><small><i>Soft</i><span>Target</span><i>Hard</i></small></div>
 <div id="loading">LOADING COURT</div>
 </section>
 <section class="panel" aria-label="Shot controls">
- <div class="panelCopy"><strong id="goal">Play the board</strong><span id="hint">Hold for power, lift, then tap in green.</span></div>
+ <div class="panelCopy">
+  <strong id="goal">Open practice</strong>
+  <span id="hint">Hold for power, lift, then tap in green.</span>
+  <span id="shotRead" class="shotRead" role="status" hidden></span>
+ </div>
  <div class="bar">
-  <div class="face"><span>Bag side</span><div class="seg" aria-label="Bag side"><button id="stick" aria-pressed="true">Stick</button><button id="slick" aria-pressed="false">Slick</button></div></div>
-  <fieldset class="bagPanel"><legend>Bag</legend><div class="shapeControls" role="group" aria-label="Bag shaping">
-   <button type="button" id="shapeArc" data-shape="arc" aria-pressed="false" aria-describedby="directHint" title="Shift + drag on the court, or drag here up/down. Tap to arm; use arrows to fine-tune.">
-    <span class="grip" aria-hidden="true">⋮⋮</span><svg class="trajectoryIcon" viewBox="0 0 25 17" aria-hidden="true"><path id="iconArc" d="M2 13Q10 4 23 14"/><circle cx="23" cy="14" r="1.55"/></svg>
-    <span>Arc <small id="arcValue">12°</small></span>
-   </button>
-   <button type="button" id="shapeFill" data-shape="tilt" aria-pressed="false" aria-describedby="directHint" title="Alt/Option + drag on the court, or drag here up/down. Tap to arm; use arrows to fine-tune.">
-    <span class="grip" aria-hidden="true">⋮⋮</span><svg class="fillIcon" viewBox="0 0 24 18" aria-hidden="true"><g id="iconBag"><path d="M2 8Q3 4 8 5L19 5Q22 6 22 9L21 12Q20 14 16 13L6 13Q2 12 2 8Z" fill="#23517b"/><path d="M4 10Q7 12 19 11" stroke-dasharray="1 1"/><circle id="iconFill" cx="12" cy="8.4" r="1.7" fill="#b1edff"/></g></svg>
-    <span>Fill <small id="fillValue">Balanced</small></span>
-   </button>
-   <button type="button" id="shapeCut" data-shape="cut" aria-pressed="false" aria-describedby="directHint" title="Drag left or right to tilt the bag across its width. Tap to arm; use Left and Right to fine-tune.">
-    <span class="grip" aria-hidden="true">⋮⋮</span><svg class="fillIcon" viewBox="0 0 24 18" aria-hidden="true"><path d="M2 14H22" stroke-dasharray="1.4 1.4"/><g id="iconCut"><path d="M3 8Q4 5 8 5H17Q21 5 21 8L20 11Q19 12 16 12H7Q3 11 3 8Z" fill="#23517b"/><path d="M5 9Q10 11 19 9" stroke-dasharray="1 1"/></g></svg>
-    <span>Cut <small id="cutValue">Flat</small></span>
-   </button>
-   <button id="bagKit" type="button" title="Customize design and face speeds" aria-haspopup="dialog"><span>Gear <small id="bagKitLabel">3 / 8</small></span></button>
-   <span id="directHint" class="sr-only">Drag Arc or Fill vertically. Drag Cut horizontally. You can also tap a control and use arrow keys. Press Escape to return to aiming. With a mouse, Shift plus drag adjusts arc and Alt or Option plus drag adjusts backload.</span>
-  </div></fieldset>
-  <div class="actions"><button id="throw" disabled><span id="throwText">Throw<small>Hold for power</small></span><kbd>Space</kbd></button>
+  <div class="choice face" id="sideGroup">
+   <div class="cap">Bag side <kbd>S</kbd></div>
+   <div class="options" role="group" aria-label="Bag side">
+    <button id="stick" title="Grip the board" aria-pressed="true">Stick</button>
+    <button id="slick" title="Slide farther" aria-pressed="false">Slick</button>
+   </div>
+  </div>
+  <div class="choice" id="arcGroup">
+   <div class="cap">Arc <output id="arcValue">12°</output> <kbd>1 2 3</kbd></div>
+   <div class="options" role="group" aria-label="Throw arc">
+    <button data-preset="low" aria-keyshortcuts="1" title="Low arc (1)"><svg viewBox="0 0 28 13"><path d="M2 11Q14 4 26 11"/></svg>Low</button>
+    <button data-preset="mid" aria-keyshortcuts="2" title="Medium arc (2)"><svg viewBox="0 0 28 13"><path d="M2 11Q14 -4 26 11"/></svg>Mid</button>
+    <button data-preset="high" aria-keyshortcuts="3" title="High arc (3)"><svg viewBox="0 0 28 13"><path d="M2 11Q14 -10 26 11"/></svg>High</button>
+   </div>
+  </div>
+  <div class="choice" id="tiltGroup">
+   <div class="cap">Bag tilt <kbd>B</kbd></div>
+   <div class="options" role="group" aria-label="Bag tilt">
+    <button data-preset="flat" title="Flat bag for a slide"><svg viewBox="0 0 28 16"><rect x="2" y="4" width="24" height="9" rx="3"/><path d="M5 10H23"/></svg>Flat</button>
+    <button data-preset="back" title="Raise the front edge for a roll"><svg viewBox="0 0 28 17"><g transform="rotate(-23 14 8)"><rect x="2" y="4" width="24" height="9" rx="3"/><path d="M5 10L7 7L14 10Z"/></g></svg>Backload</button>
+   </div>
+  </div>
+  <div class="choice" id="cutGroup">
+   <div class="cap">Cut <output id="cutValue"></output><kbd>Z X C</kbd></div>
+   <div class="options" role="group" aria-label="Bag cut">
+    <button data-preset="left" aria-keyshortcuts="Z" title="Cut left (Z)">Left</button>
+    <button data-preset="straight" aria-keyshortcuts="X" title="Straight (X)">Straight</button>
+    <button data-preset="right" aria-keyshortcuts="C" title="Cut right (C)">Right</button>
+   </div>
+  </div>
+  <button id="bagKit" aria-keyshortcuts="G" title="Customize bags and face speeds (G)" aria-haspopup="dialog">
+   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 7h11m5 0h4M2 17h4m5 0h11"/><circle cx="15" cy="7" r="2.5"/><circle cx="9" cy="17" r="2.5"/></svg>
+   Gear <span id="bagKitLabel">3 / 8</span>
+  </button>
+  <div class="actions"><button id="throw" aria-keyshortcuts="Space" disabled><span id="throwText">Throw<small>Hold for power</small></span><kbd>Space</kbd></button>
    <button id="reset" aria-label="Rerack"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9a7 7 0 1 1 1 5M3 3V9H9"/></svg><span>Rerack</span></button>
-   <button id="celebrate" hidden disabled title="Celebrate your four-bagger" type="button">Fist pump</button><button id="replay" disabled aria-label="Replay last throw" title="Quarter-speed replay"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M5 2L17 10L5 18Z"/></svg>Replay</button></div>
+   <button id="celebrate" hidden disabled title="Celebrate your four-bagger" type="button">Fist pump</button><button id="replay" disabled aria-label="Replay last throw" title="Quarter-speed replay"><svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><path d="M5 2L17 10L5 18Z"/></svg><span>Replay</span></button></div>
  </div>
 </section>
+<dialog id="matchDialog" aria-labelledby="matchHeading" aria-describedby="matchInstructions">
+ <form method="dialog"><button class="close" aria-label="Close matchup">×</button></form>
+ <div class="matchKicker">Shot Lab <span> / </span> Solo vs bot</div>
+ <h2 id="matchHeading">Pick your matchup</h2>
+ <p id="matchInstructions">Pick your player, then the bot. You throw blue bags.</p>
+ <div class="versusSeats">
+  <button type="button" class="seat" data-seat="0"><small>You · Blue</small><strong>Pick a player</strong></button>
+  <button type="button" id="swapSeats" aria-label="Swap players" title="Swap players">Swap</button>
+  <button type="button" class="seat" data-seat="1"><small>Bot · Red</small><strong>Pick a player</strong></button>
+ </div>
+ <div class="roster" role="group" aria-label="Choose players" id="matchRoster"></div>
+ <span id="pickStatus" class="sr-only" role="status"></span>
+ <p class="matchRules">4 bags each · Cancellation scoring · First to 21</p>
+ <button id="startMatch" type="button" disabled>Start match</button>
+ <button id="returnPractice" type="button" hidden>Back to practice</button>
+ <p class="fanNote">Independent fan game. All players in this copy are fictional. <a href="./contribute.html" target="_blank" rel="noopener noreferrer">Help improve Shot Lab</a> · <a href="./ideas.html" target="_blank" rel="noopener noreferrer">Browse ideas</a></p>
+</dialog>
 <dialog id="outfitDialog" aria-labelledby="outfitHeading">
  <form method="dialog"><button aria-label="Close Outfit" class="close">×</button></form>
- <h2 id="outfitHeading">Outfit</h2><p>Drag the player to rotate.</p>
+ <h2 id="outfitHeading">Outfit</h2><p>Drag the player to rotate or use the arrows.</p>
  <div class="spin"><button id="spinLeft" aria-label="Rotate left">↶</button><button id="portrait">Face view</button><button id="spinRight" aria-label="Rotate right">↷</button></div>
  <div class="wardrobeGrid">
-  <label>Jersey <select id="jerseyChoice"><option value="blue">Blue</option><option value="red">Red</option></select></label>
+  <label>Jersey <select id="jerseyChoice"><option value="blue">Lab blue</option><option value="red">Lab red</option></select></label>
   <label>Shorts <select id="shortsChoice"><option value="charcoal">Charcoal</option><option value="red">Red</option></select></label>
-  <label>Hat <select id="capChoice"><option value="none">No hat</option><option value="black">Black cap</option></select></label>
+  <label>Hat <select id="capChoice"><option value="none">No hat</option><option value="black">Black</option></select></label>
  </div>
  <p id="outfitStatus" role="status"></p>
  <form method="dialog"><button class="gearDone">Done</button></form>
 </dialog>
 <dialog id="bagDialog">
  <form method="dialog"><button aria-label="Close Bag Gear" class="close">×</button></form>
- <h2>Bag gear</h2><p>Pick a practice setup or tune either face. Zero grips hardest; nine slides farthest. Speeds are a game scale, not a real-world guarantee.</p>
+ <h2>Bag gear</h2><p>Choose a bag preset or tune either face. Zero grips hardest and nine slides farthest. These are in-game speeds.</p>
  <div class="gearGrid">
-  <label>Setup<select id="bagProfile"><option value="lab">Lab standard · 3 / 8</option><option value="kilo">Fast · 5 / 9</option><option value="tango">Balanced · 4 / 9</option><option value="alpha">Slick · 7 / 9</option><option value="custom">Custom</option></select></label>
+  <label>Setup<select id="bagProfile"><option value="lab">Lab standard · 3 / 8</option><option value="drive">Drive · 5 / 9</option><option value="glide">Glide · 4 / 9</option><option value="rush">Rush · 7 / 9</option><option value="custom">Custom</option></select></label>
   <label>Design<select id="bagDesign"><option value="classic">Classic</option><option value="stripe">Stripe</option><option value="split">Split</option></select></label>
   <label>Color<select id="bagColor"><option value="blue">Electric blue</option><option value="teal">Teal</option><option value="red">Cherry red</option><option value="white">Ice white</option></select></label>
  </div>
@@ -80,12 +125,13 @@
  <p>Play an open rack, or work on a board with bags already in play.</p>
  <div class="setupList" role="group" aria-label="Choose a drill">
   <button data-shot="practice" aria-pressed="true"><strong>Open practice</strong><span>Four bags, clear board</span></button>
+  <button id="warmup" aria-keyshortcuts="W"><strong>Warm up · W</strong><span>Three unscored throws</span></button>
   <button data-shot="deep" aria-pressed="false"><strong>Deep blocker</strong><span>Push a red bag near the hole</span></button>
   <button data-shot="roll" aria-pressed="false"><strong>Contact roll</strong><span>Touch and tumble over a red bag</span></button>
   <button data-shot="short" aria-pressed="false"><strong>Push two</strong><span>Two blue bags in line</span></button>
   <button data-shot="triple" aria-pressed="false"><strong>Push three</strong><span>Drive three blues in line</span></button>
   <button data-shot="penguin" aria-pressed="false"><strong>Penguin</strong><span>Two blues over one red</span></button>
-  <button data-shot="bar" aria-pressed="false"><strong>Bar soap</strong><span>Red bag on blue</span></button>
+  <button data-shot="bar" aria-pressed="false"><strong>Bar of Soap</strong><span>Slick side · Push both blues in, leave red out</span></button>
  </div>
 </dialog>
 </main><script type="module" src="./app.mjs"></script></body></html>

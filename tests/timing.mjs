@@ -1,16 +1,16 @@
 import assert from 'node:assert/strict';
-import {powerAt,delivery,swingPose,sliker} from '../dist/rhythm.mjs';
+import {powerAt,delivery,swingPose,standardBeat} from '../dist/rhythm.mjs';
 assert.equal(powerAt(750).delta,0);
 assert.equal(powerAt(1750).delta,0);
 assert.ok(powerAt(200).delta<0&&powerAt(1200).delta>0);
 assert.equal(swingPose(0),-1);
-assert.equal(swingPose(sliker.beat),0);
+assert.equal(swingPose(standardBeat.beat),0);
 for(const ms of [-46,0,46])assert.equal(delivery(860+ms).label,'Perfect');
 assert.ok(delivery(790).aim<0&&delivery(930).aim>0);
 assert.equal(delivery(null).label,'No tap');
 assert.ok(delivery(null).aim>delivery(1040).aim);
-assert.equal(delivery(80).detach,sliker.earliest);
-assert.equal(delivery(725,{...sliker,beat:725}).label,'Perfect');
+assert.equal(delivery(80).detach,standardBeat.earliest);
+assert.equal(delivery(725,{...standardBeat,beat:725}).label,'Perfect');
 
 import {readShot,rhythmFor} from '../dist/difficulty.mjs';
 import {presets,run,setup} from '../dist/physics.mjs';

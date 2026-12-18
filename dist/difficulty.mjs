@@ -1,5 +1,5 @@
 import {run} from './physics.mjs';
-import {sliker} from './rhythm.mjs';
+import {standardBeat} from './rhythm.mjs';
 
 // Widths are percentages of one sweep, never chances of a made shot.
 // The tempo bounds grow with the number of contacts and the skill required.
@@ -31,7 +31,7 @@ export function readShot(key,o,hand,carry){
 // Sample once per attempt so the target never changes under the player's thumb.
 export function rhythmFor(shot,random=Math.random){
  const speed=()=>shot.pace*(1+(2*random()-1)*shot.variation);
- const tempo=speed(),beat=sliker.beat/tempo,late=sliker.late/tempo;
- return {...shot,beat,late,tempo,earliest:sliker.earliest/tempo,
+ const tempo=speed(),beat=standardBeat.beat/tempo,late=standardBeat.late/tempo;
+ return {...shot,beat,late,tempo,earliest:standardBeat.earliest/tempo,
   window:(beat+late)*shot.release/200,charge:1250/speed(),powerBand:shot.power/200};
 }

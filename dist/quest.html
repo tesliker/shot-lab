@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090f18">
+<title>Quest practice · No Love’s Shot Lab</title>
+<style>
+@font-face{font-family:Lab;src:url('./assets/shot-bold.ttf');font-style:italic;font-weight:700}
+*{box-sizing:border-box}body{margin:0;background:#090f18;color:#fff;font:16px/1.45 system-ui,sans-serif;color-scheme:dark}
+main{width:min(1180px,100%);padding:clamp(18px,4vw,48px);margin:0 auto}
+header,nav,footer,.tags{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{border-bottom:1px solid #334051;padding-bottom:20px;margin-bottom:28px}
+a{color:#c3d5e1;text-decoration:none}a:hover,a:focus{color:white;text-decoration:underline}
+.brand,h1,h2,button{font:italic 700 28px/1 Lab,sans-serif;text-transform:uppercase}
+.brand span{color:#fb543f}.brand i{color:#a3b2c5}
+section{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(18px,4vw,50px)}
+h1{font-size:clamp(46px,6vw,78px);margin:12px 0 14px}
+h2{font-size:24px}p{margin:0;color:#c0cddc}b{color:white}strong{color:#78def1}ol{list-style:none;padding:0;margin:22px 0;counter-reset:step}
+li{counter-increment:step;position:relative;padding:10px 0 10px 38px;border-bottom:1px solid #293340;color:#c4d1e1}
+li:before{content:counter(step);position:absolute;left:0;top:12px;font:italic 700 22px/1 Lab;color:#62d4ec}
+button{padding:15px 32px;color:white;background:#d63925;border:0;border-radius:5px;cursor:pointer;font-size:22px}
+button:disabled{opacity:.5}button:hover{filter:brightness(1.12)}
+select{background:#192431;border:1px solid #475b72;border-radius:5px;padding:10px 12px;font:inherit}
+label{display:grid;gap:6px;font-weight:600;flex:1}label,footer,#status{font-size:14px}
+nav{align-items:end;margin:18px 0}
+#status{color:#a3edfc;background:#112936;padding:12px 14px;border-left:3px solid #51d3ed;overflow-wrap:anywhere}
+figure{margin:0;background:#111c2b;overflow:hidden;border:1px solid #253549;border-radius:8px}
+figure #view{display:block;width:100%;height:auto;aspect-ratio:1.65;object-fit:cover}figcaption{padding:18px 20px;color:#b5c6dc}
+.tags{font-size:13px;letter-spacing:1.5px;font-weight:750;text-transform:uppercase;color:#83dbed}
+footer{border-top:1px solid #334051;margin-top:28px;padding-top:18px;color:#bbc8db}footer span{flex:1;min-width:260px}
+#results{display:block;margin:16px 0 0;font:14px/1.6 ui-monospace,monospace;white-space:pre-line;color:#dbe7f3}
+@media(max-width:750px){section{grid-template-columns:1fr}.brand{font-size:22px}main{padding:15px}header{margin-bottom:20px}nav{gap:8px}label{flex-basis:40%}button{width:100%}figure #view{aspect-ratio:1.65}}
+.sim{display:grid;grid-template-columns:1fr 1fr;gap:11px 24px;margin:15px 0}
+.sim label{display:flex;flex-wrap:wrap;gap:0;justify-content:space-between;min-width:0}
+.sim input{width:100%;accent-color:#65daf2;margin:6px 0 0;min-height:20px}
+.sim output{color:#d8f4fc;font-variant-numeric:tabular-nums;font-weight:500}
+#testShot{background:#65daf2;color:#0f1822;flex-shrink:0;font-size:19px;min-height:44px;padding:11px 17px}
+#trial{display:flex;align-items:center;gap:14px;min-height:50px}
+#trialLine{font-size:14px;color:#d6e6f9;line-height:1.45}
+#trialLine b{color:#7cedba}
+figcaption .tags{font-size:12px;letter-spacing:.9px}figcaption small{font-size:12px;letter-spacing:0;color:#99aaba;text-transform:none;font-weight:500}
+@media(max-width:750px){#trial{display:grid;gap:8px}figcaption{padding:14px}.sim{gap:13px}.sim label{font-size:13px}#trialLine{min-height:42px}}
+.totals{display:flex;align-items:flex-start;text-align:left;gap:10px;margin:16px 0 0;padding-top:13px;border-top:1px solid #37404d;font:600 .87rem/1.34 system-ui,sans-serif;color:#e1edf9;cursor:pointer}
+.totals small{display:block;color:#b4c0d1;font-weight:400;font-size:.8rem;margin-top:4px}
+.totals input{accent-color:#72dbef;flex:none;margin:2px 0 0;width:17px;height:17px}
+#review{margin-top:30px;border-top:2px solid #52d6ea;padding:20px 0 28px}
+#review h2{margin:0 0 6px;font-size:32px}
+#review #reportInfo{font-size:14px;color:#bbcadc}
+#review #reportTitle{font-weight:650;color:white}
+#review .tags{align-items:flex-start;padding-bottom:10px}
+#review #reportTip{color:#90e8ff;margin-top:8px}
+#review #results{display:grid;font:15px/1.6 system-ui,sans-serif;white-space:normal;font-variant-numeric:tabular-nums}
+#results>div{padding:11px 0;border-top:1px solid #344354;color:#b9cbdd}
+#results>div b{display:block;color:#e8f5ff}
+#review button{background:#173647;border:1px solid #5094aa;font-size:18px;padding:11px 20px}
+#review small{color:#a4b6c9;font:13px/1.5 system-ui,sans-serif}
+#review textarea{width:100%;min-height:9em}
+#reviewLink{display:inline-block;margin-top:12px;text-decoration:underline;color:#94efff}
+#review[hidden],#reviewLink[hidden]{display:none}
+</style></head>
+<body>
+<main>
+<header><a href="./" class="brand"><span>NL</span> No Love <i>Shot Lab</i></a><a href="./">Back to court</a></header>
+<section>
+<div>
+<div class="tags">Meta Quest &nbsp; / &nbsp; Experimental</div>
+<h1>Throw in VR</h1>
+<p>Start with a gentle toss in a clear space. Use your wrist straps, stay inside your boundary and keep the controllers in your hands.</p>
+<ol>
+<li><b>Hold the index trigger</b> to pick up a bag. Your grip at pickup sets flat.</li>
+<li><b>Swing underhand.</b> Ease the front edge up for backload or twist your wrist for spin.</li>
+<li><b>Release the trigger</b> as your hand comes forward. Speed and direction come from your swing.</li>
+</ol>
+<nav>
+<label>Throwing hand<select id="hand"><option value="left">Left</option><option value="right">Right</option></select></label>
+<label>Speed scale<select id="gain"><option value="1">1× actual</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select></label>
+<button id="enter" disabled>Enter VR</button>
+</nav>
+<p id="status" role="status">Checking for a headset…</p>
+<a href="#review" id="reviewLink" hidden>See session results ↓</a>
+</div>
+<figure><canvas id="view" width="990" height="600" aria-label="Practice court preview"></canvas><figcaption>
+<div class="tags">Simulated swing <small>Preview only · No score saved</small></div>
+<div class="sim">
+<label>Speed <output id="speedValue">9.3 m/s</output><input type="range" aria-label="Simulated speed" id="speed" min="6" max="11" step=".1" value="9.3"></label>
+<label>Release <output id="arcValue">34°</output><input type="range" aria-label="Release angle" id="arc" min="15" max="50" step="1" value="34"></label>
+<label>Wrist spin <output id="spinValue">1 rps</output><input type="range" aria-label="Wrist spin" id="spin" min="-2" max="2" step=".1" value="1"></label>
+<label>Backload <output id="tiltValue">0°</output><input type="range" aria-label="Backload angle" id="tilt" min="0" max="48" step="1" value="0"></label>
+</div>
+<div id="trial"><button id="testShot" disabled>Test throw</button><div id="trialLine" role="status">Try a swing at 1× speed, then change one setting and compare.</div></div>
+</figcaption></figure>
+</section>
+<footer><span><b>Side grip</b> flips Stick / Slick between throws.</span><span><b>A or X</b> reracks. <b>B or Y</b> recenters.</span><span><b>Thumbstick up or down</b> changes speed scale for easy swings. Exit VR through the headset menu.</span></footer>
+<article id="review" hidden aria-labelledby="reportHeading">
+<div class="tags"><div><h2 id="reportHeading">Session results</h2><small>Newest throws first · Last eight shown</small></div>
+<button id="copy" type="button">Copy results</button></div>
+<p id="reportTitle"></p>
+<p id="reportInfo"></p>
+<p id="reportTip"></p>
+<div id="results" role="list"></div>
+<textarea id="textReport" aria-label="Session results for copying" readonly hidden></textarea>
+<small>Frame rate estimates use the time between VR frames. This report stays here until you start another VR session or reload. No controller path is saved.</small>
+</article>
+</main>
+<script type="module" src="./quest.mjs"></script>
+</body></html>

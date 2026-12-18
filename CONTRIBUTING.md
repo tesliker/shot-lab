@@ -1,23 +1,17 @@
 # Make one Shot Lab change
 
-Copy this prompt and replace the bracketed idea.
+Start at [Contribute](https://shotlab.tommynolove.com/contribute) for the official pinned ZIP and prompt. A short report about what happened, what you expected and how to check the fix is useful too.
 
-```text
-Help me make one change to No Love's Shot Lab.
-Source: https://github.com/tesliker/shot-lab/releases
-Idea: [What should the game do?]
+## Identify your starting point
 
-Use the latest tagged release, not the live website or main. Before changing anything, record the release tag and exact commit SHA. For a ZIP, use the tag and commit shown on its GitHub release; keep a pristine copy for comparison. Do not guess the baseline.
+For this snapshot, use the exact tag `shotlab-community-v33.0.0`. With Git, run `git rev-parse HEAD` before editing and verify it matches `git rev-list -n 1 shotlab-community-v33.0.0`. For a ZIP, get the full original commit from the [GitHub tag](https://github.com/tesliker/shot-lab/tree/shotlab-community-v33.0.0) and verify the archive comment if present. Keep an untouched copy. The Sites revision in RELEASE.json identifies the hosted source. Use the separate GitHub commit for your patch.
 
-Make the change in a separate working copy. Keep it focused. Run the documented checks where possible. Don't add dependencies, remote endpoints, credentials, analytics or deployment changes unless the requested feature needs them; disclose any that you add. Do not push, deploy, or publish.
+## Ask an AI for help
 
-Deliver a downloadable changes.patch.txt against the untouched release, including any added files. Also report the tag and commit SHA; each changed file and why; any new dependencies, endpoints, or data collection; tests actually run and results; and anything you didn't verify. If you can't make a patch, deliver only changed and added files, preserving paths, and list deletions. Optional: share a private playable preview.
-```
+> I want to change one thing in this Shot Lab copy. Ask what happened, what should happen and how we can tell it works. Verify the original tag and full GitHub commit before editing. Work in an isolated copy without credentials or production access. Keep the change small. Follow README.md and tests/README.md. Show me a local preview. Give me a plain text patch, the changed paths, tests you ran, results and remaining limitations. Do not send anything, alter accounts, add tracking, include other people's assets or publish anything.
 
-## Checks
+## Review before submitting
 
-From the repo root: `node tests/timing.mjs`, `node tests/practice-roll.mjs`, `node tests/cut-friction.test.mjs`, and `node tests/player-release.mjs`. Try the change in a browser; start with four bags in Open Practice and check that rerack and replay still work.
+Use `git status --short` and inspect each changed path. In your working copy, stage just the reviewed text changes, including new files, with `git add -- path/to/file`. Run `git diff --cached --check` and export `git diff --cached --no-color --no-ext-diff --no-textconv --full-index --binary > ../changes.patch.txt`. Reject binary changes, omitted files or sensitive details. Preserve the final newline.
 
-## What happens after submission
-
-Nothing from a submission runs or deploys automatically. The maintainer compares the patch to the stated release, inspects actual changes independently of the summary, and runs checks only in a disposable copy with no credentials or production access. Conflicts with newer releases are resolved by review, not overwritten. Official release is a separate owner decision.
+Run `git apply --check ../changes.patch.txt` from a pristine sibling checkout of the same GitHub commit. Review the entire diff before deciding whether to [submit it yourself](https://shotlab.tommynolove.com/contribute#patch). State the tag, commit, changed files, reason and tests. If the form asks for a different base, keep the patch and report the mismatch. A human reviews submissions. No submission is merged or deployed automatically.

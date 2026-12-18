@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#000000"><meta name="referrer" content="no-referrer">
+<title>Idea board · No Love’s Shot Lab</title>
+<meta name="description" content="Vote for the Shot Lab features you want to play next. See what’s live, what’s in private testing and what’s still an idea.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./ideas.css">
+<script type="module" src="./ideas.mjs"></script>
+</head>
+<body class="ideas" id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header><nav aria-label="Shot Lab"><a class="brand" href="./" aria-label="No Love’s Shot Lab"><svg viewBox="0 0 44 32" class="nl" aria-hidden="true"><path fill="currentColor" d="M1 30 7 2h6.7l5.6 15.9L22.7 2H30l-6 28h-6.6L11.8 14 8.3 30Zm26 0 6-28h7.3l-4.6 21.2H44L40.4 30Z"/></svg><span>Shot Lab</span></a><a href="./" class="play"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5.5 3a1 1 0 0 1 1.6-.8l14 9a1 1 0 0 1 0 1.6l-14 9a1 1 0 0 1-1.6-.8Z"/></svg>Play</a><a href="./ideas.html" aria-current="page">Ideas</a><a href="./contribute.html">Contribute</a></nav></header>
+<div class="layout">
+<aside class="rail" aria-label="Browse ideas">
+  <div class="rail-title"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3.5 4v16M8 4v16m4-14 8 13"/></svg>Browse ideas</div>
+  <div class="filters" role="group" aria-label="Filter by progress" hidden><button type="button" data-filter="All" aria-pressed="true"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.4"/><rect x="14" y="3" width="7" height="7" rx="1.4"/><rect x="3" y="14" width="7" height="7" rx="1.4"/><rect x="14" y="14" width="7" height="7" rx="1.4"/></svg><span>All ideas</span><b>11</b></button>
+<button type="button" data-filter="Private test" aria-pressed="false"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M8.5 3h7M10 4v5l-6 9q-1.5 3 1.5 3h13q3 0 1.5-3l-6-9V4M8 14h8"/></svg><span>Private test</span><b>4</b></button>
+<button type="button" data-filter="Idea" aria-pressed="false"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 17c0-3-3.5-3.7-3.5-8a6.5 6.5 0 0 1 13 0c0 4.3-3.5 5-3.5 8H9Zm1 3.5h4M12 16v-5m-2-1 2 1 2-1"/></svg><span>Ideas</span><b>4</b></button>
+<button type="button" data-filter="Live now" aria-pressed="false"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m8 12 2.8 2.8 5.2-6"/><circle cx="12" cy="12" r="9"/></svg><span>Live now</span><b>3</b></button></div>
+  <div class="side-note"><h2>Have another idea?</h2><p>Tell us what you tried and what you’d change. No code needed.</p><a href="./contribute.html#idea" class="quiet">Share an idea <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+  <div class="side-note"><h2>How votes work</h2><p>Each account gets one vote per idea. Tap a selected thumb to undo.</p><p>Votes guide priorities. They don’t promise a release or give us permission to include real people. Players must opt in.</p>
+  <a class="inline" href="#privacy">Voting privacy</a></div>
+</aside>
+<main>
+<div class="hero" id="main" tabindex="-1"><div class="cover"><svg class="art" viewBox="0 0 516 394" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="maple" x2=".42" y2="1">
+      <stop stop-color="#f9efc9"/><stop offset=".52" stop-color="#ffdf9d"/><stop offset="1" stop-color="#e7b676"/>
+    </linearGradient>
+    <linearGradient id="edge"><stop stop-color="#985a39"/><stop offset=".45" stop-color="#ba7445"/><stop offset="1" stop-color="#dc9456"/></linearGradient>
+    <linearGradient id="tangerine" x2=".55" y2="1"><stop stop-color="#ffbc68"/><stop offset=".6" stop-color="#ff784d"/><stop offset="1" stop-color="#e65330"/></linearGradient>
+    <linearGradient id="acid" x2=".7" y2="1"><stop stop-color="#d7ffd3"/><stop offset=".55" stop-color="#86f3a9"/><stop offset="1" stop-color="#37b976"/></linearGradient>
+    <radialGradient id="fade"><stop stop-color="white"/><stop offset="1"/></radialGradient>
+    <pattern id="mesh" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.15" fill="#91bfc0"/></pattern>
+    <mask id="dots"><ellipse cx="265" cy="195" rx="255" ry="194" fill="url(#fade)"/></mask>
+    <clipPath id="deck"><path d="M277 52Q281 49 288 51L473 104Q478 106 474 111L246 345Q242 349 235 346L21 251Q14 248 20 243Z"/></clipPath>
+    <g id="bag">
+      <path d="M0 11Q0 0 13 0Q37 4 57 0Q74-2 72 11Q70 23 74 36Q78 50 62 49Q38 45 14 49Q-1 51 1 37Q4 25 0 11Z" stroke="#091e24" stroke-width="1.2" stroke-opacity=".3"/>
+      <path d="M4 10Q4 4 13 4Q38 8 58 4Q70 3 68 12Q66 24 70 37Q72 46 61 45Q38 41 13 45Q4 46 5 37Q8 25 4 10Z" stroke="#412f27" stroke-opacity=".54" stroke-width="1.45" stroke-dasharray="2.5 2.5" fill="none"/>
+      <path d="M11 36Q17 28 11 12Q17 10 24 12M50 38Q60 36 63 40M55 11L62 9L60 15" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" opacity=".32"/>
+      <path d="M17 42L24 37L21 41M66 34L62 28L66 30M14 8L26 10L19 12" fill="#38291e" opacity=".18"/>
+    </g>
+  </defs>
+  <path fill="url(#mesh)" mask="url(#dots)" d="M0 0H516V394H0Z" opacity=".75"/>
+  <g fill="none" stroke="#8db8b6" opacity=".32">
+    <ellipse cx="274" cy="219" rx="232" ry="117" transform="rotate(-19 274 219)"/>
+    <ellipse cx="274" cy="219" rx="249" ry="136" transform="rotate(-19 274 219)" stroke-dasharray="3 7"/>
+  </g>
+  <path d="M29 278L234 377L486 183L301 110Z" fill="#021418" opacity=".58"/>
+  <path d="M455 126L473 109L466 187L451 201L439 197L442 141Z" fill="#87573b"/>
+  <path d="M452 146L473 118L466 187L451 201Z" fill="#c78651"/>
+  <path d="M20 243L244 337L474 106L474 121Q474 125 471 128L246 364Q240 370 232 366L21 269Q17 267 17 262V248Z" fill="#e5a468"/>
+  <path d="M241 346L475 107V122Q475 126 471 129L245 365L240 367Z" fill="url(#edge)"/>
+  <path d="M24 261L231 354M29 268L232 361M265 335L460 134" fill="none" stroke="#a36943" stroke-width="1.8" opacity=".74"/>
+  <g clip-path="url(#deck)">
+    <path d="M5 243L274 43L492 104L245 358Z" fill="url(#maple)"/>
+    <g stroke="#b78b57" fill="none" opacity=".4">
+      <path d="M48 274L314 44M87 299L351 53M131 316L400 70M179 340L437 83M213 352L465 93" stroke-width="1.1"/>
+      <path d="M210 318Q269 267 303 224T431 89M210 325Q262 281 306 226T440 89M147 296Q185 274 215 234T288 165M89 269Q148 213 171 200T276 90M72 266L154 191Q172 174 205 153T324 43M151 287Q172 264 192 248T269 169M208 347Q281 279 298 255T400 147M196 342Q246 301 265 277T310 233M35 255Q115 198 131 178T259 76" stroke-width=".85"/>
+    </g>
+    <path d="M-8 254L276 32L503 101L244 369Z" fill="none" stroke="#173d41" stroke-width="49"/>
+    <path d="M40 245L286 59L457 111L240 332Z" fill="none" stroke="#b67745" stroke-width="1.8"/>
+    <path d="M20 222L236 315L270 308L235 344L10 249Z" fill="#16383b"/>
+    <path d="M19 231L239 327L234 333L15 237Z" fill="#f78850"/>
+    <path d="M84 267L246 214L230 310L211 302L218 244L111 278Z" fill="#14393d"/>
+    <path d="M121 280L210 252L203 299L189 293L193 274L141 289Z" fill="#f47744"/>
+    <g transform="rotate(-10 327 128)">
+      <ellipse cx="327" cy="128" rx="53" ry="32.5" stroke="#13343c" stroke-width="2" fill="none"/>
+      <ellipse cx="327" cy="128" rx="45" ry="27" stroke="#13343c" stroke-width="7" fill="none"/>
+      <ellipse cx="327" cy="128" rx="32" ry="19.5" fill="#9e6438"/>
+      <path d="M296 133C303 112 352 110 358 132C354 152 301 154 296 133Z" fill="#071b20"/>
+    </g>
+  </g>
+  <path d="M277 52Q281 49 288 51L473 104Q478 106 474 111L246 345Q242 349 235 346L21 251Q14 248 20 243Z" stroke="#ffe7ab" stroke-width="2.1" fill="none"/>
+  <g transform="translate(295 166) rotate(11) skewX(-18) scale(.87 .82)">
+    <use href="#bag" x="10" y="12" fill="#172729" opacity=".28"/>
+    <use href="#bag" x="2" y="6" fill="#9b3e27"/>
+    <use href="#bag" fill="url(#tangerine)"/>
+  </g>
+  <path d="M14 148Q72 -20 197 57Q235 81 232 127" stroke="#cffdd4" opacity=".95" stroke-width="3.5" fill="none" stroke-dasharray="7 10" stroke-linecap="round"/>
+  <g fill="none" stroke="#fff0ab" stroke-width="3.5" stroke-linecap="round">
+    <path d="M210 89L211 116M196 105L198 122M246 95L244 116" opacity=".8"/>
+    <path d="M379 46L390 25M393 57L416 49M358 39L356 24"/>
+  </g>
+  <ellipse cx="212" cy="206" rx="55" ry="19" transform="rotate(-11 212 206)" fill="#112122" opacity=".33"/>
+  <g transform="translate(165 143) rotate(-18) scale(1.23 1.1)">
+    <use href="#bag" y="8" fill="#648c3f"/>
+    <use href="#bag" fill="url(#acid)"/>
+    <path d="M28 28L40 16L48 16L36 28ZM37 32L49 20L56 20L44 32ZM19 25L31 13H38L26 25Z" fill="#113639"/>
+  </g>
+</svg></div><div class="intro"><p class="eyebrow">Community preview</p><h1>Idea board</h1><p class="tagline">Explore ideas from the v33 board. Voting happens on the official site.</p></div></div>
+<div class="community">
+<section class="spotlight" aria-labelledby="emote-proposal">
+ <div><p class="eyebrow">Featured idea</p><h2 id="emote-proposal">A celebration after a big shot?</h2>
+ <p class="permission">See the replay and emote proposal. This preview contains no player endorsements.</p></div>
+ <a class="primary" id="emote-jump" href="#big-shot-celebrations" aria-label="See replays and emotes under Make big shots feel big">See replays &amp; emotes <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+</section>
+<section class="account" aria-labelledby="identity">
+ <div><h2 id="identity">Read-only preview</h2><p id="message">Status labels reflect the official game at release. Open the live board for current counts.</p></div>
+ <a class="primary" href="https://shotlab.tommynolove.com/ideas" rel="noreferrer">Open live voting</a>
+</section>
+<div class="bar"><h2 tabindex="-1" id="list-title">All ideas <span>11</span></h2>
+</div>
+<section class="rows" aria-labelledby="list-title">
+<article id="private-duel" data-status="Private test">
+  <span class="ordinal" aria-hidden="true">01</span><div class="tile friends"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><circle cx="8.8" cy="7.6" r="3.15"/><path d="M2.75 19v-1.4c0-2.8 2.8-4.6 6-4.6s6 1.8 6 4.6V19M15 4.7a3.1 3.1 0 0 1 0 6M17.5 13.7c2 .8 3.7 2.1 3.7 4.1V19"/></svg></div>
+  <div class="caption"><div class="name"><h2>Play a friend by room code</h2><span class="state">Private test</span></div>
+    <p>Once online 1v1 and reconnects are stable, a proposed 2v2 doubles mode would let you invite a teammate by room code and face another pair. Four-player Blind Draw could follow.</p><a class="build-link" href="./contribute.html" aria-label="Help build this idea · Play a friend by room code">Help build <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="vote"><a class="quiet" href="https://shotlab.tommynolove.com/ideas#private-duel" rel="noreferrer" aria-label="Open private duel on the live board">Live ↗</a></div>
+</article>
+<article id="throw-feel" data-status="Private test">
+  <span class="ordinal" aria-hidden="true">02</span><div class="tile arc"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="3" y="12" width="6" height="6" rx="1.5" transform="rotate(-21 6 15)"/><path d="M5 8Q10-1 17 8l2 5m-4-1 4 1.5 1.7-3.8" stroke-dasharray="2 3"/><ellipse cx="16" cy="18" rx="5.2" ry="2.2"/></svg></div>
+  <div class="caption"><div class="name"><h2>Make throws feel right</h2><span class="state">Private test</span></div>
+    <p>Test direct Airmail timing, slick pushes, rolls and the back-lip And 1. Try softer collisions and tune how bags drag and settle.</p><a class="build-link" href="./contribute.html" aria-label="Help build this idea · Make throws feel right">Help build <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="vote"><a class="quiet" href="https://shotlab.tommynolove.com/ideas#throw-feel" rel="noreferrer" aria-label="Open throw feel on the live board">Live ↗</a></div>
+</article>
+<article id="first-throw" data-status="Idea">
+  <span class="ordinal" aria-hidden="true">03</span><div class="tile phone"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="6" y="2.4" width="12" height="19.2" rx="2.5"/><path d="M10 18.6h4m-4-13h4m-4 8 1.8-3.8 2 3.8"/></svg></div>
+  <div class="caption"><div class="name"><h2>Make the first round easier</h2><span class="state">Idea</span></div>
+    <p>Teach cancellation scoring to 21 in a short tutorial. Simplify phone controls and tuck away advanced settings. Try switching ends, optional round limits and faster bag pickup animations that never block input.</p><a class="build-link" href="./contribute.html#build" aria-label="Help build this idea · Make the first round easier">Help build <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="vote"><a class="quiet" href="https://shotlab.tommynolove.com/ideas#first-throw" rel="noreferrer" aria-label="Open first throw on the live board">Live ↗</a></div>
+</article>
+<article id="players" data-status="Live now">
+  <span class="ordinal" aria-hidden="true">04</span><div class="tile shirt"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M9 3 3.5 5.5 1.5 11 6 12.8l.6-1.4V21h10.8v-9.6l.6 1.4 4.5-1.8-2-5.5L15 3a3 3 0 0 1-6 0Z"/><path d="m9.5 13 1.5-2.5m1 2.5 1.5-2.5"/></svg></div>
+  <div class="caption"><div class="name"><h2>Build your player</h2><span class="state">Live now</span></div>
+    <p>Roster sign-up is open. Ideas include more realistic face and body proportions, custom outfits, throwing motions and a choice of throwing hand.</p><a class="build-link" href="./contribute.html#player" aria-label="Apply to join the roster">Join the roster <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="vote"><a class="quiet" href="https://shotlab.tommynolove.com/ideas#players" rel="noreferrer" aria-label="Open players on the live board">Live ↗</a></div>
+</article>
+<article id="styles" data-status="Private test">
+  <span class="ordinal" aria-hidden="true">05</span><div class="tile bot"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><rect x="4" y="7.2" width="16" height="12.2" rx="3"/><path d="M12 7V3m-1 0h2M8.7 11.8v1.4m6.6-1.4v1.4m-5.2 3.2h3.8M2 12v3m20-3v3"/></svg></div>
+  <div class="caption"><div class="name"><h2>Play against smarter bots</h2><span class="state">Private test</span></div>
+    <p>Try bot levels 1–9. Each bot could read the board and choose when to block, roll, push or throw an airmail.</p><a class="build-link" href="./contribute.html" aria-label="Help build this idea · Play against smarter bots">Help build <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="vote"><a class="quiet" href="https://shotlab.tommynolove.com/ideas#styles" rel="noreferrer" aria-label="Open styles on the live board">Live ↗</a></div>
+</article>
+<article id="clutch-path" data-status="Idea">
+  <span class="ordinal" aria-hidden="true">06</span><div class="tile cup"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M6.4 3.5h11.2v5c0 4-2.6 6.5-5.6 6.5S6.4 12.5 6.4 8.5v-5ZM6 6H2.5c0 3.5 1.3 5.4 5.2 6m10.3-6h3.5c0 3.5-1.3 5.4-5.2 6M12 15v4m-4 1.5h8"/></svg></div>
+  <div class="caption"><div class="name"><h2>Clutch Path</h2><span class="state">Idea</span></div>
+    <p>Replay a pressure shot with one throw per try. An optional heartbeat could build before the throw.</p><a class="build-link" href="./contribute.html" aria-label="Help build this idea · Clutch Path">Help build <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="vote"><a class="quiet" href="https://shotlab.tommynolove.com/ideas#clutch-path" rel="noreferrer" aria-label="Open clutch path on the live board">Live ↗</a></div>
+</article>
+<article id="arcade-trick-shots" data-status="Private test">
+  <span class="ordinal" aria-hidden="true">07</span><div class="tile bounce"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M2 17.6 10.5 21 22 17.2 13.8 15m-11.3-5 6 4.5L17 5m-5 0 5-.7-.3 4.7"/><path d="m4 6 2-2 2 2-2 2z"/></svg></div>
+  <div class="caption"><div class="name"><h2>Arcade Trick Shots</h2><span class="state">Private test</span></div>
+    <p>Bounce a bag off a mattress over a stack or throw from a rolling trash can. See how the judges score it.</p><a class="build-link" href="./contribute.html" aria-label="Help build this idea · Arcade Trick Shots">Help build <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="vote"><a class="quiet" href="https://shotlab.tommynolove.com/ideas#arcade-trick-shots" rel="noreferrer" aria-label="Open arcade trick shots on the live board">Live ↗</a></div>
+</article>
+<article id="bag-designs" data-status="Idea">
+  <span class="ordinal" aria-hidden="true">08</span><div class="tile bag"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M7 4c2.9.8 5 .8 9.9.1 2-.2 3.2 1.1 3 3.2-.7 3.4-.6 6.3 0 9.5.4 1.9-.8 3.6-3.2 3.1-3-.7-6.5-.7-9.6 0-2.5.5-3.7-1.2-3.1-3.4.8-3.5.7-6.6 0-9.4C3.6 5 5 3.5 7 4Z" transform="rotate(-12 12 12)"/><path d="m8 14 2-4m1 4 2-4m1 4 2-4"/></svg></div>
+  <div class="caption"><div class="name"><h2>Pick your bags and venue</h2><span class="state">Idea</span></div>
+    <p>Choose bag presets in Settings, try community courts and try a reverse-creep throw.</p><a class="build-link" href="./contribute.html" aria-label="Help build this idea · Pick your bags and venue">Help build <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="vote"><a class="quiet" href="https://shotlab.tommynolove.com/ideas#bag-designs" rel="noreferrer" aria-label="Open bag designs on the live board">Live ↗</a></div>
+</article>
+<article id="big-shot-celebrations" data-status="Idea">
+  <span class="ordinal" aria-hidden="true">09</span><div class="tile camera"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m8 6 1.5-2.3h5L16 6h3.5q2 0 2 2v10q0 2-2 2h-15q-2 0-2-2V8q0-2 2-2Z"/><circle cx="12" cy="12.7" r="4.1"/></svg></div>
+  <div class="caption"><div class="name"><h2>Make big shots feel big</h2><span class="state">Idea</span></div>
+    <p>Watch the replay, choose a quick celebration emote or sign the camera after a big make.</p><a class="build-link" href="./contribute.html" aria-label="Help build this idea · Make big shots feel big">Help build <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="vote"><a class="quiet" href="https://shotlab.tommynolove.com/ideas#big-shot-celebrations" rel="noreferrer" aria-label="Open big shot celebrations on the live board">Live ↗</a></div>
+</article>
+<article id="quest" data-status="Live now">
+  <span class="ordinal" aria-hidden="true">10</span><div class="tile headset"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M2 14.7 3.2 7q.3-2 2.6-2h12.4q2.2 0 2.6 2L22 14.7q.3 3.4-3.3 3.4h-2q-1.6 0-2.8-2.1-1.9-2.7-3.8 0-1.1 2.1-2.8 2.1h-2q-3.6 0-3.3-3.4Z"/><path d="M7 10.2v1.1m10-1.1v1.1"/></svg></div>
+  <div class="caption"><div class="name"><h2>Play on Quest and controllers</h2><span class="state">Live now</span></div>
+    <p><a href="./quest.html">Quest practice</a> is open. Vote for more controller support.</p><a class="build-link" href="./contribute.html" aria-label="Help build this idea · Play on Quest and controllers">Help build <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="vote"><a class="quiet" href="https://shotlab.tommynolove.com/ideas#quest" rel="noreferrer" aria-label="Open quest on the live board">Live ↗</a></div>
+</article>
+<article id="help-build" data-status="Live now">
+  <span class="ordinal" aria-hidden="true">11</span><div class="tile code"><svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="m7 6-5.5 6L7 18m10-12 5.5 6-5.5 6M14 3l-4 18"/></svg></div>
+  <div class="caption"><div class="name"><h2>Help build Shot Lab</h2><span class="state">Live now</span></div>
+    <p>Copy a starter prompt, send a patch or describe a playtest in your own words. No AI required.</p><a class="build-link" href="./contribute.html#build" aria-label="Open the Shot Lab starter">Open starter <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+  <div class="vote"><a class="quiet" href="https://shotlab.tommynolove.com/ideas#help-build" rel="noreferrer" aria-label="Open help build on the live board">Live ↗</a></div>
+</article>
+</section>
+
+<div class="bottom-call"><div><h2>Something missing?</h2><p>Pitch a different idea or try building one.</p></div><a class="quiet" href="./contribute.html#idea">Contribute <svg class="icon " aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div>
+<section class="details" id="privacy"><h2>Voting privacy</h2>
+<p>This preview sends no votes. On the official site, anyone can see totals. Sign in with ChatGPT to vote once per idea. Select the thumb again to undo. The official board keeps a coded account key, the idea, your vote status and when it last changed, even after you undo. It never shows a voter list.</p>
+<p>Votes help us choose what to work on. They don’t guarantee a release or grant permission to use anyone’s name or likeness. <a href="./contribute.html#player">Real players must opt in.</a></p></section>
+</div>
+</main>
+</div>
+<footer><a href="#top">Back to top</a><span>Independent fan game · No league affiliation</span></footer>
+<div id="feedback" role="status" aria-atomic="true" hidden></div>
+</body>
+</html>
